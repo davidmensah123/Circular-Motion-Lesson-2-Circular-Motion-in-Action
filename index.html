@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Motion in Action - Interactive Physics Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #6366f1;
+            background: #e0e7ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-indigo-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-indigo-400">
+                Circular Motion in Action
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Gravitron Dynamics</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Race-Track Banking</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Vertical Circles</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Convex Bridges</span>
+            </div>
+            <div class="bg-indigo-950/55 p-6 rounded-xl border border-indigo-800/40">
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Qualitatively and quantitatively describe centripetal acceleration and force under various circular motion applications.</li>
+                    <li>Derive the boundary conditions for passenger safety in vertical loops, bridges, rotor machines, and banked race tracks.</li>
+                    <li>Solve complex numerical circular motion in action challenges.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science Section -->
+        <section class="prose prose-indigo max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "Scientists are continuously trying in their quest to explain different naturally occurring circular motions. Our understanding of circular motion stems from our observation of the universe. Planets revolving around stars; moons rotating around planets; and stars revolving around black holes thought to be in the center of galaxies. From these astronomical scales down to laboratory rotors, the fundamental law is the same: circular motion requires a net force pulling inwards."
+            </p>
+        </section>
+
+        <!-- 1. The Gravitron / Rotor -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">1. Determining the Minimum Rotation Speed of a Gravitron</h2>
+            <p>
+                In a Gravitron amusement ride, riders stand against the inside wall of a large cylinder. The cylinder rotates rapidly, and the floor drops away, leaving riders pinned to the wall. What keeps them from falling down?
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">
+                        Let's analyze the forces acting on a rider of mass <i>m</i>:
+                    </p>
+                    <ul class="list-disc ml-6 space-y-2 text-sm">
+                        <li><strong>Y-Direction (Vertical Balance):</strong> The downward force of gravity (<i>mg</i>) is balanced by the upward static friction force (<i>f</i>) between the rider's back and the wall.</li>
+                        <li><strong>X-Direction (Centripetal Net Force):</strong> The inward Normal reaction force (<i>N</i>) of the wall pushing on the rider provides the required centripetal force.</li>
+                    </ul>
+                    <div class="derivation-block text-sm space-y-2">
+                        <div class="font-bold">Vertical axis:  <i>f = mg</i></div>
+                        <div class="font-bold">Horizontal axis:  <i>N = m ω<sup>2</sup> r</i></div>
+                        <div>To prevent sliding, the required friction force cannot exceed maximum static friction limits:</div>
+                        <div class="text-center italic font-bold">f ≤ μ<sub>s</sub> N</div>
+                        <div class="text-center italic">mg ≤ μ<sub>s</sub> (m ω<sup>2</sup> r)</div>
+                        <div class="text-center font-bold text-indigo-900 text-base">ω<sub>min</sub> = √( g / (μ<sub>s</sub> r) )</div>
+                    </div>
+                </div>
+
+                <!-- Gravitron Simulator -->
+                <div class="canvas-container h-80 flex flex-col justify-between p-4 bg-slate-950 border border-slate-800">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Simulation: <span class="text-indigo-400">Gravitron Spin</span></div>
+                        <div>Status: <span id="grav-status" class="font-bold">Stationary</span></div>
+                    </div>
+
+                    <!-- Cutaway Graphic -->
+                    <div class="relative w-full h-40 flex items-center justify-center">
+                        <svg width="300" height="160" viewBox="0 0 300 160" class="overflow-visible">
+                            <!-- Cylinder background back half -->
+                            <ellipse cx="150" cy="40" rx="70" ry="15" fill="#1e293b" stroke="#475569" stroke-width="1" />
+                            <line x1="80" y1="40" x2="80" y2="120" stroke="#475569" />
+                            <line x1="220" y1="40" x2="220" y2="120" stroke="#475569" />
+                            
+                            <!-- Central Shaft -->
+                            <line x1="150" y1="10" x2="150" y2="140" stroke="#64748b" stroke-width="4" />
+
+                            <!-- Floor line -->
+                            <line x1="80" y1="120" x2="220" y2="120" id="grav-floor-line" stroke="#ef4444" stroke-width="2" />
+                            
+                            <!-- Cylinder front half -->
+                            <ellipse cx="150" cy="120" rx="70" ry="15" fill="none" stroke="#475569" stroke-dasharray="3" />
+
+                            <!-- Rider pinned to wall -->
+                            <g id="grav-rider" transform="translate(210, 80)">
+                                <!-- Head -->
+                                <circle cx="0" cy="-25" r="5" fill="#f59e0b" />
+                                <!-- Body -->
+                                <line x1="0" y1="-20" x2="0" y2="5" stroke="#f59e0b" stroke-width="4" />
+                                <!-- Arms -->
+                                <line x1="-5" y1="-12" x2="5" y2="-12" stroke="#f59e0b" stroke-width="2" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-2 text-white">
+                        <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold text-slate-300">
+                            <div>Angular Speed (ω): <span id="grav-omega-val" class="text-indigo-400">1.0 rad/s</span></div>
+                            <div>Min Safe Speed: <span id="grav-safe-val" class="text-green-400">2.5 rad/s</span></div>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="range" id="grav-speed-slider" min="0.5" max="5.0" step="0.1" value="1.0" class="w-full h-2 rounded bg-slate-700 outline-none" oninput="updateGravSim()">
+                            <button onclick="toggleGravFloor()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-1 rounded font-bold whitespace-nowrap">Drop Floor</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Flat vs. Banked Curves -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">2. Vehicle Turning: Flat vs. Banked Curves</h2>
+            
+            <h3 class="font-bold text-lg text-indigo-900">Case A: Turning on a Flat Road</h3>
+            <p>
+                When a car corners on a horizontal road, the necessary centripetal force is provided solely by the **static friction** (<i>f</i>) between the tyres and the pavement.
+            </p>
+            <div class="derivation-block text-center italic">
+                <div>F<sub>c</sub> ≤ f<sub>max</sub></div>
+                <div>m v<sup>2</sup> / r ≤ μ<sub>s</sub> m g</div>
+                <div class="font-bold text-indigo-950 mt-1">v<sub>max</sub> = √( μ<sub>s</sub> g r )</div>
+            </div>
+
+            <h3 class="font-bold text-lg text-indigo-900 mt-6">Case B: Turning on a Banked Curve</h3>
+            <p>
+                In high-speed race tracks, curves are inclined at an angle <i>θ</i>. This **banking** allows the horizontal component of the **Normal reaction force** (<i>N</i>) to assist in (or completely provide) the required centripetal acceleration, bypassing dependence on tyre friction.
+            </p>
+            <div class="derivation-block text-center space-y-1">
+                <div>No friction required boundary:</div>
+                <div>N cos θ = mg (Vertical Equilibrium)</div>
+                <div>N sin θ = m v<sup>2</sup> / r (Centripetal Requirement)</div>
+                <div>Dividing the equations gives:</div>
+                <div class="font-bold text-indigo-950 mt-1 text-xl">tan θ = v<sup>2</sup> / (r g)</div>
+                <div class="font-bold text-indigo-950 mt-1">v = √( r g tan θ )</div>
+            </div>
+
+            <!-- Banking Simulator -->
+            <div class="canvas-container h-80 bg-slate-900 p-4 flex flex-col justify-between">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>Simulator: <span class="text-indigo-400">Race Track Curve</span></div>
+                    <div>Safe Turn: <span id="bank-safety" class="text-green-400 font-bold">YES</span></div>
+                </div>
+
+                <!-- 2D SVG Profile of Car on Banked Slope -->
+                <div class="relative w-full h-40 flex items-center justify-center">
+                    <svg width="340" height="160" viewBox="0 0 340 160" class="overflow-visible">
+                        <!-- Slope incline line -->
+                        <line x1="30" y1="130" x2="310" y2="50" stroke="#cbd5e1" stroke-width="4" id="bank-slope" />
+                        
+                        <!-- Bank angle arc indicator -->
+                        <path d="M 280 130 A 30 30 0 0 0 270 119" fill="none" stroke="#f59e0b" stroke-width="2" id="bank-angle-arc" />
+                        <text x="290" y="115" fill="#f59e0b" font-size="11" id="bank-angle-text">15°</text>
+
+                        <!-- Ground baseline -->
+                        <line x1="30" y1="130" x2="310" y2="130" stroke="#475569" stroke-width="2" stroke-dasharray="3" />
+
+                        <!-- Car silhouette group -->
+                        <g id="bank-car" transform="translate(170, 90) rotate(-15)">
+                            <!-- Car body box representing rear view -->
+                            <rect x="-24" y="-18" width="48" height="24" fill="#6366f1" rx="4" />
+                            <!-- Wheels -->
+                            <rect x="-22" y="6" width="10" height="6" fill="#000000" />
+                            <rect x="12" y="6" width="10" height="6" fill="#000000" />
+                            <rect x="-20" y="-24" width="40" height="6" fill="#93c5fd" opacity="0.8" /> <!-- windshield -->
+
+                            <!-- Vectors centered in the car -->
+                            <!-- Gravity arrow -->
+                            <path d="M 0 0 L 0 45" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrow-red-b)" />
+                            <!-- Normal arrow -->
+                            <path d="M 0 0 L 0 -55" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green-b)" />
+                        </g>
+
+                        <defs>
+                            <marker id="arrow-red-b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ef4444" /></marker>
+                            <marker id="arrow-green-b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#10b981" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Bank Angle: <span id="bank-angle-val">15°</span></label>
+                        <input type="range" id="bank-angle-slider" min="0" max="45" value="15" class="w-full bg-slate-700 h-1 rounded" oninput="updateBankSim()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Velocity: <span id="bank-speed-val">20 m/s</span></label>
+                        <input type="range" id="bank-speed-slider" min="5" max="40" value="20" class="w-full bg-slate-700 h-1 rounded" oninput="updateBankSim()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Curve Radius: <span id="bank-radius-val">100 m</span></label>
+                        <input type="range" id="bank-radius-slider" min="30" max="200" value="100" class="w-full bg-slate-700 h-1 rounded" oninput="updateBankSim()">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Vertical Circles -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">3. Moving in a Vertical Circle</h2>
+            <p>
+                Unlike motion in a horizontal circle, vertical circular motion has non-uniform speeds because gravity continuously accelerates and decelerates the object. 
+                Consequently, the **tension** (<i>T</i>) in the supporting tether varies continuously throughout the path.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5 space-y-3">
+                    <h3 class="font-bold text-indigo-950">At the Top of the Loop</h3>
+                    <p class="text-xs text-slate-600">Both gravity and tension act downward:</p>
+                    <div class="font-mono text-xs font-bold bg-white p-2 rounded text-center">T<sub>top</sub> + mg = m v<sup>2</sup> / r</div>
+                    <p class="text-xs text-slate-600">
+                        To maintain a circular path, the string must remain taut (<i>T<sub>top</sub> &gt; 0</i>). The minimum speed required at the top is:
+                    </p>
+                    <div class="font-bold text-center text-indigo-900">v<sub>critical</sub> = √( r g )</div>
+                </div>
+
+                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5 space-y-3">
+                    <h3 class="font-bold text-indigo-950">At the Bottom of the Loop</h3>
+                    <p class="text-xs text-slate-600">Tension pulls up, gravity pulls down:</p>
+                    <div class="font-mono text-xs font-bold bg-white p-2 rounded text-center">T<sub>bottom</sub> – mg = m v<sup>2</sup> / r</div>
+                    <p class="text-xs text-slate-600">
+                        This is the point of **maximum tension**, where the string is most likely to break:
+                    </p>
+                    <div class="font-bold text-center text-indigo-900">T<sub>max</sub> = m v<sup>2</sup> / r + mg</div>
+                </div>
+            </div>
+
+            <!-- Derivation of Breaking Tension Speed Limit -->
+            <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+                <h3 class="font-bold text-indigo-950 text-lg">Deduction: Breaking Speed Limit (<i>v<sub>max</sub></i>)</h3>
+                <p class="text-sm text-slate-600">
+                    To keep the rotating tether structure intact, the maximum tension <i>T<sub>bottom</sub></i> must not exceed the breaking limit <i>T<sub>break</sub></i>. We can deduce the formula for the maximum safe linear speed of rotation:
+                </p>
+                <div class="derivation-block text-sm space-y-2">
+                    <div class="font-bold">At the bottom:  <i>T<sub>break</sub> = m v<sub>max</sub><sup>2</sup> / r + mg</i></div>
+                    <div>Subtract gravity load (<i>mg</i>) from both sides:</div>
+                    <div class="pl-4 font-mono"><i>T<sub>break</sub> – mg = m v<sub>max</sub><sup>2</sup> / r</i></div>
+                    <div>Multiply by radius (<i>r</i>) and divide by mass (<i>m</i>):</div>
+                    <div class="pl-4 font-mono"><i>(r / m) · (T<sub>break</sub> – mg) = v<sub>max</sub><sup>2</sup></i></div>
+                    <div>Taking the square root of both sides yields:</div>
+                    <div class="text-center font-bold text-indigo-900 text-lg mt-2">
+                        v<sub>max</sub> = √( (r / m) · (T<sub>break</sub> – mg) )
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vertical Circle Simulator -->
+            <div class="canvas-container h-96 bg-slate-950 p-4 flex flex-col justify-between">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>Simulator: <span class="text-indigo-400">Vertical Whirler</span></div>
+                    <div>Instantaneous Tension: <span id="vert-tension-lbl" class="text-yellow-400 font-bold">0.0 N</span></div>
+                </div>
+
+                <div class="relative w-full h-56 flex items-center justify-center">
+                    <svg width="340" height="220" viewBox="0 0 340 220" class="overflow-visible">
+                        <!-- Path Orbit -->
+                        <circle cx="170" cy="110" r="70" fill="none" stroke="#334155" stroke-dasharray="3" />
+                        <!-- Center Pivot -->
+                        <circle cx="170" cy="110" r="4" fill="#ffffff" />
+                        <!-- Rope Line -->
+                        <line x1="170" y1="110" x2="170" y2="40" id="vert-rope" stroke="#94a3b8" stroke-width="1.5" />
+                        <!-- Ball -->
+                        <circle cx="170" cy="40" id="vert-ball" r="10" fill="#f59e0b" />
+
+                        <!-- Dynamic Force Arrows -->
+                        <!-- Gravity Force (Fixed down) -->
+                        <path id="vert-mg-arrow" d="M 170 40 L 170 80" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red-c)" />
+                        <!-- Tension Force (Varying inward) -->
+                        <path id="vert-t-arrow" d="M 170 40 L 170 95" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green-c)" />
+
+                        <defs>
+                            <marker id="arrow-red-c" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#ef4444" /></marker>
+                            <marker id="arrow-green-c" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#10b981" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Rotational Speed: <span id="vert-speed-val">Medium</span></label>
+                        <select id="vert-speed-select" class="w-full bg-slate-800 border border-slate-700 p-1.5 rounded outline-none" onchange="updateVertSim()">
+                            <option value="slow">Slow (Slack Top Limit)</option>
+                            <option value="medium" selected>Medium Safe</option>
+                            <option value="fast">Fast (High Tension)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">String Break Limit: <span id="vert-limit-val">25 N</span></label>
+                        <input type="range" id="vert-limit-slider" min="10" max="45" value="25" class="w-full bg-slate-700 h-1 rounded" oninput="updateVertSim()">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="resetVertSim()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded transition">Reset String</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Curved Bridges -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">4. Vehicles Navigating Curved Bridges</h2>
+            <p>
+                When a car travels over the crest of a hump-backed (convex) bridge, it follows a vertical circular path. 
+                At the highest point, both gravity (pulling down) and the normal road reaction force (pushing up) act vertically.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">
+                        The required net centripetal force acts downwards, toward the center of the bridge's curve:
+                    </p>
+                    <div class="derivation-block text-center space-y-1">
+                        <div class="formula">F<sub>c</sub> = mg – N</div>
+                        <div class="formula">m v<sup>2</sup> / r = mg – N</div>
+                        <div class="formula font-bold text-indigo-900 mt-2">N = m ( g – v<sup>2</sup> / r )</div>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        As velocity (<i>v</i>) increases, the normal support force (<i>N</i>) decreases. 
+                        If the vehicle goes too fast, the normal force drops to zero (<i>N = 0</i>), meaning the wheels **lose contact with the road** and the car goes airborne!
+                    </p>
+                    <div class="font-bold text-center text-red-600 bg-red-50 p-2 rounded border border-red-100 text-sm">
+                        Max Contact Speed: v = √( r g )
+                    </div>
+                </div>
+
+                <!-- Bridge Simulator -->
+                <div class="canvas-container h-80 bg-slate-900 p-4 flex flex-col justify-between">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Simulator: <span class="text-indigo-400">Hump Bridge</span></div>
+                        <div>Wheels Contact (Normal Force): <span id="bridge-normal-lbl" class="text-green-400 font-bold">100%</span></div>
+                    </div>
+
+                    <!-- SVG Car over a Hill -->
+                    <div class="relative w-full h-40 flex items-center justify-center">
+                        <svg width="340" height="160" viewBox="0 0 340 160" class="overflow-visible">
+                            <!-- Convex Bridge Hump Path -->
+                            <!-- Circle center at 170, 250 with radius 130 -> top of crest at 120 -->
+                            <path d="M 40 150 Q 170 80 300 150" fill="none" stroke="#475569" stroke-width="4" id="bridge-curve" />
+                            
+                            <!-- Airborne projectile guide path -->
+                            <path id="bridge-project-path" fill="none" stroke="#ef4444" stroke-dasharray="2" visibility="hidden" />
+
+                            <!-- Car silhouette -->
+                            <g id="bridge-car" transform="translate(170, 110)">
+                                <!-- Car body -->
+                                <rect x="-18" y="-12" width="36" height="12" fill="#3b82f6" rx="2" />
+                                <rect x="-10" y="-18" width="20" height="8" fill="#93c5fd" rx="1" />
+                                <!-- Wheels -->
+                                <circle cx="-10" cy="2" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                                <circle cx="10" cy="2" r="4" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Car Velocity: <span id="bridge-speed-val">10 m/s</span></label>
+                            <input type="range" id="bridge-speed-slider" min="0" max="30" value="10" class="w-full bg-slate-700 h-1 rounded" oninput="updateBridgeSim()">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="runBridgeTest()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded flex-1 transition">Drive Car</button>
+                            <button onclick="resetBridgeSim()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded transition">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-950 pt-8">Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 1: Gravitron Rotation Safety Limits</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4">
+                    A cylinder-shaped Gravitron amusement ride has a radius of 4.5 m. The coefficient of static friction between the passengers' clothing and the wall is μ<sub>s</sub> = 0.40.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Calculate the minimum angular velocity (ω) required to prevent riders from falling when the floor drops away. (g = 9.81 m s<sup>–2</sup>)</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1a-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" step="0.01" placeholder="Value">
+                            <span class="text-slate-500 text-sm">rad s<sup>–1</sup></span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Express this rotation speed in revolutions per minute (rpm).</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1b-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" step="0.1" placeholder="Value">
+                            <span class="text-slate-500 text-sm">rpm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Minimum Angular Velocity</b><br>
+                    As derived, the equilibrium condition is: <i>μ<sub>s</sub> · m ω<sup>2</sup> r ≥ mg</i>.<br>
+                    Dividing out mass: <i>ω<sup>2</sup> ≥ g / (μ<sub>s</sub> r)</i>.<br>
+                    <i>ω<sub>min</sub></i> = √( 9.81 / (0.40 × 4.5) ) = √( 9.81 / 1.8 ) = √5.45 ≈ <b>2.33 rad s<sup>–1</sup></b>.</p>
+                    
+                    <p><b>Part b): Conversion to RPM</b><br>
+                    Since one full revolution is 2π radians, and one minute is 60 seconds:<br>
+                    <i>Rotation Speed (rpm)</i> = (2.33 rad s<sup>–1</sup> / 2π) × 60 s ≈ <b>22.3 rpm</b>.</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 2: Safe Speed limits on Flat vs. Banked Tracks</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4">
+                    A highway engineer designs a curve of radius 120 m on a road with a speed limit of 22 m s<sup>–1</sup>.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) If the curve is completely flat, calculate the minimum static friction coefficient (μ<sub>s</sub>) required to keep cars from skidding at 22 m s<sup>–1</sup>. (g = 9.81 m s<sup>–2</sup>)</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2a-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" step="0.01" placeholder="Value">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) If the road is icy (friction-free), calculate the ideal banking angle (θ) required to allow cars to corner safely at 22 m s<sup>–1</sup>.</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2b-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" step="0.1" placeholder="Value">
+                            <span class="text-slate-500 text-sm">degrees (°)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Flat Road Friction</b><br>
+                    For a flat road: <i>v<sup>2</sup> = μ<sub>s</sub> g r</i>.<br>
+                    <i>μ<sub>s</sub></i> = <i>v<sup>2</sup> / (g r)</i> = 22<sup>2</sup> / (9.81 × 120) = 484 / 1177.2 ≈ <b>0.41</b>.</p>
+                    
+                    <p><b>Part b): Ideal Incline Incline Angle</b><br>
+                    For frictionless banked curves: <i>tan θ = v<sup>2</sup> / (r g)</i>.<br>
+                    <i>tan θ</i> = 22<sup>2</sup> / (120 × 9.81) = 484 / 1177.2 ≈ 0.4111.<br>
+                    <i>θ</i> = arctan(0.4111) ≈ <b>22.3°</b>.</p>
+                </div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 3: Whirling Ball String Snap Mechanics</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4">
+                    A student whirls a 0.50 kg mass in a vertical circle of radius 1.2 m. The string snaps when the tension exceeds 32.0 N.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Identify the exact location in the path where the string is most likely to snap, and write down the tension relationship at this point.</p>
+                        <textarea id="task3a-input" class="w-full p-4 border border-slate-300 rounded-lg h-24 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Your analysis..."></textarea>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Calculate the maximum linear velocity (v) of the mass at this point before the string snaps. (g = 9.81 m s<sup>–2</sup>)</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3b-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" step="0.01" placeholder="Value">
+                            <span class="text-slate-500 text-sm">m s<sup>–1</sup></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Location and Equation</b><br>
+                    The string is most likely to break at the <b>bottom of the vertical loop</b>, because tension must counteract gravity in addition to providing centripetal force: <br>
+                    <i>T<sub>max</sub> = m v<sup>2</sup> / r + mg</i>.</p>
+                    
+                    <p><b>Part b): Maximum Velocity</b><br>
+                    We set <i>T<sub>max</sub></i> = 32.0 N:<br>
+                    32.0 = (0.50 · <i>v<sup>2</sup></i>) / 1.2 + 0.50 · 9.81<br>
+                    32.0 = 0.4167 · <i>v<sup>2</sup></i> + 4.905<br>
+                    27.095 = 0.4167 · <i>v<sup>2</sup></i><br>
+                    <i>v<sup>2</sup></i> = 27.095 × 1.2 / 0.50 = 65.028<br>
+                    <i>v</i> = √65.028 ≈ <b>8.06 m s<sup>–1</sup></b>.</p>
+                </div>
+            </div>
+
+            <!-- Challenge 4 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 4: Moving Over Convex Bridges</h3>
+                    <span class="text-slate-400 font-mono text-sm">[4 Marks]</span>
+                </div>
+                <p class="mb-4">
+                    A car of mass 1200 kg crosses over a curved convex bridge of radius 24.0 m.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold">a) Calculate the normal reaction force (N) of the road on the car at the highest point of the bridge when the speed of the car is 12.0 m s<sup>–1</sup>. (g = 9.81 m s<sup>–2</sup>)</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task4a-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Value">
+                            <span class="text-slate-500 text-sm">N</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold">b) Determine the threshold speed at which the car will lose contact with the road at the crest of the bridge.</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task4b-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" step="0.1" placeholder="Value">
+                            <span class="text-slate-500 text-sm">m s<sup>–1</sup></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask4()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                    <button onclick="toggleSolution('sol-4')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-4" class="mt-4 font-medium"></p>
+                <div id="sol-4" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Normal Support Force</b><br>
+                    At the top: <i>mg – N = m v<sup>2</sup> / r</i>.<br>
+                    <i>N</i> = <i>m (g – v<sup>2</sup> / r)</i>.<br>
+                    <i>N</i> = 1200 × ( 9.81 – 12.0<sup>2</sup> / 24.0 )<br>
+                    <i>N</i> = 1200 × ( 9.81 – 144 / 24.0 ) = 1200 × ( 9.81 – 6.0 ) = 1200 × 3.81 ≈ <b>4572 N</b>.</p>
+                    
+                    <p><b>Part b): Losing Contact Threshold Speed</b><br>
+                    The car loses contact when <i>N</i> = 0:<br>
+                    <i>v</i> = √( r g ) = √( 24.0 × 9.81 ) = √235.44 ≈ <b>15.3 m s<sup>–1</sup></b>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-indigo-50/30 p-8 rounded-3xl border border-indigo-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-indigo-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. If the speed of a car going over a hump bridge is gradually increased, how does the normal reaction force from the road change at the crest?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">A: It increases proportionally with speed squared.</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">B: It remains completely constant.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">C: It decreases and can eventually drop to zero.</button>
+                        <button onclick="checkMCQ(1, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">D: It oscillates sinusoidally depending on tyre tread.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. At which point of a vertical circular trajectory of a mass whirled on a string is the tension in the string at its absolute maximum?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">A: At the highest point (top) of the circle.</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">B: At the lowest point (bottom) of the circle.</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">C: Exactly at horizontal mid-points (3 o'clock and 9 o'clock).</button>
+                        <button onclick="checkMCQ(2, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">D: It is uniform and identical at all locations.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. In a frictionless banked turn, what force component provides the centripetal acceleration?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">A: The horizontal component of Normal Force.</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">B: The vertical component of Normal Force.</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">C: The static tyre friction coefficient.</button>
+                        <button onclick="checkMCQ(3, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">D: The horizontal gravity component.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. What is the critical condition required to keep a passenger safely pinned to the wall of a Gravitron/Rotor ride after the floor drops away?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">A: Weight must exceed static friction (W > f).</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">B: Upward friction must balance or exceed gravity (f ≥ mg).</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">C: Normal force must equal gravity (N = mg).</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">D: Angular velocity must be zero.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. How does doubling the mass of an automobile affect the maximum safe speed it can corner on a flat road curve of radius r?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">A: The maximum safe speed is halved.</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">B: The maximum safe speed remains unchanged.</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">C: The maximum safe speed is doubled.</button>
+                        <button onclick="checkMCQ(5, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">D: The car cannot turn anymore.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-200 py-12 px-6 text-center text-sm border-t border-indigo-950">
+        <p>&copy; 2026 Circular Motion in Action Module. Variables and vectors formatted for standard physical representation.</p>
+    </footer>
+
+    <script>
+        // --- 1. GRAVITRON SIMULATION ---
+        let gravOmega = 1.0;
+        let gravRadius = 4.5;
+        let gravMu = 0.40;
+        let gravFloorDropped = false;
+        let gravSlipY = 0;
+        let gravAngle = 0;
+        let gravAnimId;
+
+        function updateGravSim() {
+            gravOmega = parseFloat(document.getElementById('grav-speed-slider').value);
+            document.getElementById('grav-omega-val').innerText = gravOmega.toFixed(1) + ' rad/s';
+
+            // ω_min = sqrt(9.81 / (μ_s * r))
+            const omegaMin = Math.sqrt(9.81 / (gravMu * gravRadius));
+            document.getElementById('grav-safe-val').innerText = omegaMin.toFixed(2) + ' rad/s';
+            
+            const status = document.getElementById('grav-status');
+            if (gravFloorDropped) {
+                if (gravOmega >= omegaMin) {
+                    status.innerText = "SAFE PINNED";
+                    status.className = "text-green-400 font-bold";
+                } else {
+                    status.innerText = "SLIPPING DOWN!";
+                    status.className = "text-red-500 font-bold animate-pulse";
+                }
+            } else {
+                status.innerText = "Spinning (Floor Up)";
+                status.className = "text-yellow-400 font-bold";
+            }
+        }
+
+        function animateGrav() {
+            // Spin angle
+            gravAngle += gravOmega * 0.016;
+            if (gravAngle >= Math.PI * 2) gravAngle -= Math.PI * 2;
+
+            const omegaMin = Math.sqrt(9.81 / (gravMu * gravRadius));
+            
+            // Slipping physics
+            if (gravFloorDropped && gravOmega < omegaMin) {
+                // Acceleration downwards
+                gravSlipY += 1.2; // slip speed
+                if (gravSlipY > 40) gravSlipY = 40; // hit floor level
+            } else if (!gravFloorDropped) {
+                gravSlipY = 0; // reset
+            }
+
+            // Animate projection
+            // map circular motion to ellipse
+            const rx = 70;
+            const x = 150 + rx * Math.cos(gravAngle);
+            
+            const rider = document.getElementById('grav-rider');
+            const riderY = 80 + gravSlipY;
+            rider.setAttribute('transform', `translate(${x}, ${riderY})`);
+
+            // change rider color depending on state
+            if (gravFloorDropped && gravOmega < omegaMin && gravSlipY >= 40) {
+                document.getElementById('grav-rider').firstElementChild.setAttribute('fill', '#ef4444');
+            } else {
+                document.getElementById('grav-rider').firstElementChild.setAttribute('fill', '#f59e0b');
+            }
+
+            gravAnimId = requestAnimationFrame(animateGrav);
+        }
+
+        function toggleGravFloor() {
+            gravFloorDropped = !gravFloorDropped;
+            const floorLine = document.getElementById('grav-floor-line');
+            if (gravFloorDropped) {
+                floorLine.setAttribute('stroke-opacity', '0.2');
+            } else {
+                floorLine.setAttribute('stroke-opacity', '1.0');
+                gravSlipY = 0;
+            }
+            updateGravSim();
+        }
+
+        updateGravSim();
+        animateGrav();
+
+
+        // --- 2. RACE TRACK BANKING SIMULATION ---
+        let bankAngle = 15;
+        let bankSpeed = 20;
+        let bankRadius = 100;
+
+        function updateBankSim() {
+            bankAngle = parseFloat(document.getElementById('bank-angle-slider').value);
+            bankSpeed = parseFloat(document.getElementById('bank-speed-slider').value);
+            bankRadius = parseFloat(document.getElementById('bank-radius-slider').value);
+
+            document.getElementById('bank-angle-val').innerText = bankAngle + '°';
+            document.getElementById('bank-speed-val').innerText = bankSpeed + ' m/s';
+            document.getElementById('bank-radius-val').innerText = bankRadius + ' m';
+
+            // Rotate slope and car visually
+            const slopeLine = document.getElementById('bank-slope');
+            const radians = bankAngle * Math.PI / 180;
+            
+            // Adjust line endpoints
+            const cx = 170;
+            const cy = 90;
+            const len = 140;
+            const x1 = cx - len * Math.cos(radians);
+            const y1 = cy + len * Math.sin(radians);
+            const x2 = cx + len * Math.cos(radians);
+            const y2 = cy - len * Math.sin(radians);
+            slopeLine.setAttribute('x1', x1);
+            slopeLine.setAttribute('y1', y1);
+            slopeLine.setAttribute('x2', x2);
+            slopeLine.setAttribute('y2', y2);
+
+            // Angle indicator text
+            document.getElementById('bank-angle-text').innerText = bankAngle + '°';
+
+            // Place car on the line and rotate
+            const car = document.getElementById('bank-car');
+            car.setAttribute('transform', `translate(${cx}, ${cy}) rotate(${-bankAngle})`);
+
+            // Frictionless ideal speed: v_ideal = sqrt(r * g * tan(theta))
+            const idealSpeed = Math.sqrt(bankRadius * 9.81 * Math.tan(radians));
+            
+            // Check if speed requires too much friction (threshold arbitrarily set for visualization)
+            // static friction coefficient max is usually around 0.8
+            // Centripetal: mv^2/r = N sin + f cos
+            // Vertical: mg + f sin = N cos
+            // If speed deviates too far from ideal, skid!
+            const speedRatio = bankSpeed / idealSpeed;
+            const safety = document.getElementById('bank-safety');
+            
+            // If bankAngle is 0, flat road checks: v^2 <= u_s * g * r
+            if (bankAngle === 0) {
+                const maxFlatSpeed = Math.sqrt(0.65 * 9.81 * bankRadius);
+                if (bankSpeed <= maxFlatSpeed) {
+                    safety.innerText = "SAFE (tyre friction holds)";
+                    safety.className = "text-green-400 font-bold";
+                } else {
+                    safety.innerText = "SKIDDING / OUTWARD SLIDE!";
+                    safety.className = "text-red-500 font-bold animate-pulse";
+                }
+            } else {
+                if (speedRatio > 0.6 && speedRatio < 1.4) {
+                    safety.innerText = "SAFE (stable line)";
+                    safety.className = "text-green-400 font-bold";
+                } else if (speedRatio >= 1.4) {
+                    safety.innerText = "SKIDDING OUTWARD (over-speed!)";
+                    safety.className = "text-red-500 font-bold animate-pulse";
+                } else {
+                    safety.innerText = "SLIDING INWARD (too slow!)";
+                    safety.className = "text-orange-400 font-bold animate-pulse";
+                }
+            }
+        }
+        updateBankSim();
+
+
+        // --- 3. VERTICAL WHIRLER EXPERIMENT SIMULATION ---
+        let vertAngle = 0;
+        let vertSpeedPreset = "medium";
+        let vertLimit = 25;
+        let vertVelocity = 5.0; // raw speed factor
+        let vertRadius = 1.2;
+        let vertMass = 0.5;
+        let vertBroken = false;
+        let vertBallX = 170;
+        let vertBallY = 40;
+        let vertBallVx = 0;
+        let vertBallVy = 0;
+        let vertAnimId;
+
+        function updateVertSim() {
+            vertSpeedPreset = document.getElementById('vert-speed-select').value;
+            vertLimit = parseFloat(document.getElementById('vert-limit-slider').value);
+            document.getElementById('vert-limit-val').innerText = vertLimit + ' N';
+            
+            if (vertSpeedPreset === "slow") {
+                vertVelocity = 3.6; // critical speed threshold is ~3.43 m/s
+            } else if (vertSpeedPreset === "medium") {
+                vertVelocity = 6.0;
+            } else if (vertSpeedPreset === "fast") {
+                vertVelocity = 8.5;
+            }
+        }
+
+        function animateVert() {
+            const ball = document.getElementById('vert-ball');
+            const rope = document.getElementById('vert-rope');
+            const mgArrow = document.getElementById('vert-mg-arrow');
+            const tArrow = document.getElementById('vert-t-arrow');
+
+            if (!vertBroken) {
+                // Non-uniform speed approximation: conserving energy
+                // h = r - r cos(angle). At top (angle=0), h=0. At bottom (angle=pi), h=2r.
+                // v^2 = u^2 - 2gh
+                const heightOffset = 1.2 - 1.2 * Math.cos(vertAngle);
+                const currentVSq = (vertVelocity * vertVelocity) - 2 * 9.81 * heightOffset;
+                
+                let currentV = 0.5;
+                if (currentVSq > 0.2) {
+                    currentV = Math.sqrt(currentVSq);
+                } else {
+                    currentV = 0.5; // slow down limit
+                }
+
+                // Increment angle
+                vertAngle += (currentV / 1.2) * 0.016;
+                if (vertAngle >= Math.PI * 2) vertAngle -= Math.PI * 2;
+
+                vertBallX = 170 + 70 * Math.sin(vertAngle);
+                vertBallY = 110 - 70 * Math.cos(vertAngle);
+
+                ball.setAttribute('cx', vertBallX);
+                ball.setAttribute('cy', vertBallY);
+                rope.setAttribute('x2', vertBallX);
+                rope.setAttribute('y2', vertBallY);
+
+                // Tension calculation: T = m v^2 / r + mg cos(theta)
+                const tension = (vertMass * currentV * currentV / vertRadius) + vertMass * 9.81 * Math.cos(vertAngle);
+                document.getElementById('vert-tension-lbl').innerText = (tension > 0 ? tension.toFixed(1) : "0.0 (Slack!)") + ' N';
+
+                if (tension > vertLimit) {
+                    // String snaps!
+                    vertBroken = true;
+                    // tang velocity vector components
+                    vertBallVx = currentV * Math.cos(vertAngle) * 6; // scale for visualization
+                    vertBallVy = currentV * Math.sin(vertAngle) * 6;
+                }
+
+                // Update arrows positions and directions
+                mgArrow.setAttribute('d', `M ${vertBallX} ${vertBallY} L ${vertBallX} ${vertBallY + 25}`);
+                
+                // Tension points to center (170, 110)
+                const tArrowLen = Math.max(0, tension * 2); // scale length
+                const tdx = (170 - vertBallX) / 70;
+                const tdy = (110 - vertBallY) / 70;
+                tArrow.setAttribute('d', `M ${vertBallX} ${vertBallY} L ${vertBallX + tdx * tArrowLen} ${vertBallY + tdy * tArrowLen}`);
+                tArrow.setAttribute('visibility', 'visible');
+                rope.setAttribute('stroke-opacity', '1');
+
+            } else {
+                // Ball flies as projectile
+                vertBallX += vertBallVx * 0.016 * 10;
+                vertBallY += vertBallVy * 0.016 * 10;
+                vertBallVy += 9.81 * 0.016 * 10; // gravity acceleration
+
+                ball.setAttribute('cx', vertBallX);
+                ball.setAttribute('cy', vertBallY);
+
+                // Hide string and tension force vector
+                rope.setAttribute('stroke-opacity', '0');
+                tArrow.setAttribute('visibility', 'hidden');
+                
+                document.getElementById('vert-tension-lbl').innerText = "Broken (0 N)";
+                
+                // Gravity continues acting on it
+                mgArrow.setAttribute('d', `M ${vertBallX} ${vertBallY} L ${vertBallX} ${vertBallY + 25}`);
+
+                // boundary check to pause animation
+                if (vertBallX < -50 || vertBallX > 390 || vertBallY > 270) {
+                    // offscreen
+                }
+            }
+
+            vertAnimId = requestAnimationFrame(animateVert);
+        }
+
+        function resetVertSim() {
+            vertBroken = false;
+            vertAngle = 0;
+            vertBallX = 170;
+            vertBallY = 40;
+            updateVertSim();
+        }
+
+        updateVertSim();
+        animateVert();
+
+
+        // --- 4. HUMP BRIDGE SIMULATION ---
+        let bridgeSpeed = 10;
+        let bridgeRadius = 24;
+        let isDriving = false;
+        let bridgeAnimId;
+        let carPos = 0; // 0 to 1
+
+        function updateBridgeSim() {
+            if (isDriving) return;
+            bridgeSpeed = parseFloat(document.getElementById('bridge-speed-slider').value);
+            document.getElementById('bridge-speed-val').innerText = bridgeSpeed + ' m/s';
+
+            // Normal support: N = m (g - v^2/r)
+            const g = 9.81;
+            const threshold = Math.sqrt(bridgeRadius * g); // losing contact speed limit
+            const ratio = (g - (bridgeSpeed * bridgeSpeed / bridgeRadius)) / g;
+            
+            const normalLabel = document.getElementById('bridge-normal-lbl');
+            if (ratio > 0) {
+                normalLabel.innerText = Math.round(ratio * 100) + '%';
+                normalLabel.className = "text-green-400 font-bold";
+            } else {
+                normalLabel.innerText = "0% (AIRBORNE!)";
+                normalLabel.className = "text-red-500 font-bold animate-pulse";
+            }
+        }
+
+        function runBridgeTest() {
+            if (isDriving) return;
+            isDriving = true;
+            carPos = 0;
+            document.getElementById('bridge-speed-slider').disabled = true;
+
+            const car = document.getElementById('bridge-car');
+            const g = 9.81;
+            const limitSpeed = Math.sqrt(bridgeRadius * g); // ~15.3 m/s
+
+            let pathX, pathY;
+            let airborne = false;
+            let airT = 0;
+
+            function step() {
+                carPos += 0.01;
+                if (carPos <= 1.0) {
+                    // X position on curve
+                    const x = 40 + carPos * 260;
+                    
+                    // normal road curve Y position
+                    // y = Q(x)
+                    // Hump formula approximation
+                    const hillY = 150 - 70 * Math.sin(carPos * Math.PI);
+
+                    if (bridgeSpeed >= limitSpeed && carPos >= 0.5) {
+                        // At crest (carPos = 0.5), car launches horizontally as projectile!
+                        if (!airborne) {
+                            airborne = true;
+                            airT = 0;
+                            pathX = 170;
+                            pathY = 80; // crest top Y height
+                        }
+                        
+                        airT += 0.16;
+                        pathX += bridgeSpeed * 0.16 * 4; // visual scaling
+                        pathY += (0.5 * g * airT * airT) * 1.5; // gravity drop
+
+                        car.setAttribute('transform', `translate(${pathX}, ${pathY})`);
+                    } else {
+                        // Regular curved path movement
+                        car.setAttribute('transform', `translate(${x}, ${hillY})`);
+                    }
+
+                    bridgeAnimId = requestAnimationFrame(step);
+                } else {
+                    isDriving = false;
+                    document.getElementById('bridge-speed-slider').disabled = false;
+                    resetBridgeSim();
+                }
+            }
+            step();
+        }
+
+        function resetBridgeSim() {
+            isDriving = false;
+            cancelAnimationFrame(bridgeAnimId);
+            document.getElementById('bridge-speed-slider').disabled = false;
+            const car = document.getElementById('bridge-car');
+            car.setAttribute('transform', `translate(170, 80)`);
+            updateBridgeSim();
+        }
+
+        updateBridgeSim();
+
+
+        // --- CHALLENGES VALIDATION CHECKS ---
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const valA = parseFloat(document.getElementById('task1a-input').value);
+            const valB = parseFloat(document.getElementById('task1b-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            let correctA = Math.abs(valA - 2.33) < 0.05;
+            let correctB = Math.abs(valB - 22.3) < 0.5;
+
+            if (correctA && correctB) {
+                msg.textContent = "Excellent! ω_min ≈ 2.33 rad/s and rotation speed is 22.3 rpm.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial success! ${correctA ? 'Part (a) is correct.' : 'Part (b) is correct.'} Check calculations.`;
+                msg.className = "mt-4 font-medium text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Recall that ω_min = √(g / (μ_s · r)).";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const valA = parseFloat(document.getElementById('task2a-input').value);
+            const valB = parseFloat(document.getElementById('task2b-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            let correctA = Math.abs(valA - 0.41) < 0.02;
+            let correctB = Math.abs(valB - 22.3) < 0.5;
+
+            if (correctA && correctB) {
+                msg.textContent = "Perfect! Required friction is 0.41 and ideal banking incline is 22.3°.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial success. Double-check your formulas.";
+                msg.className = "mt-4 font-medium text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use standard flat cornering vs. banked cornering equations.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        // Updated check logic to evaluate task 3 correctly
+        function checkTask3() {
+            const valA = document.getElementById('task3a-input').value.toLowerCase();
+            const valB = parseFloat(document.getElementById('task3b-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            let correctA = valA.includes('bottom') && (valA.includes('mg') || valA.includes('gravity'));
+            let correctB = Math.abs(valB - 8.06) < 0.1;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! The bottom of the loop carries maximum tension. Speed limit is 8.06 m/s.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial success. Make sure both your explanation and calculation are complete.";
+                msg.className = "mt-4 font-medium text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. T_max = mv²/r + mg. Solve for v.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        function checkTask4() {
+            const valA = parseFloat(document.getElementById('task4a-input').value);
+            const valB = parseFloat(document.getElementById('task4b-input').value);
+            const msg = document.getElementById('msg-task-4');
+
+            let correctA = Math.abs(valA - 4572) < 10;
+            let correctB = Math.abs(valB - 15.3) < 0.2;
+
+            if (correctA && correctB) {
+                msg.textContent = "Excellent! Normal Force is 4572 N, and losing contact speed threshold is 15.3 m/s.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial success. Check your rounding.";
+                msg.className = "mt-4 font-medium text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use N = m(g - v²/r) and setting N = 0 for part b.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+
+        // --- KNOWLEDGE CHECK MCQS ---
+        const answers = {
+            1: 'C',
+            2: 'B',
+            3: 'A',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === answers[qNum]) {
+                feedback.innerText = "Correct! Your circular physics is rock solid.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${answers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
